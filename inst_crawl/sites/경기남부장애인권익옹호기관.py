@@ -2,14 +2,13 @@ import requests
 from bs4 import BeautifulSoup
 import os
 import time
-import urllib.parse
 from urllib.parse import urljoin, urlparse
 import re
 
 def download_file(url, folder_path, filename):
     """파일을 다운로드하는 함수"""
     try:
-        response = requests.get(url, stream=True)
+        response = requests.get(url, stream=True, timeout=60)
         response.raise_for_status()
         
         # 파일 경로 생성
@@ -80,7 +79,7 @@ def crawl_ggaapd():
             print(f"URL: {page_url}")
             
             # 페이지 접속
-            response = requests.get(page_url, headers=headers)
+            response = requests.get(page_url, headers=headers, timeout=30)
             response.raise_for_status()
             soup = BeautifulSoup(response.content, 'html.parser')
             
@@ -128,7 +127,7 @@ def crawl_ggaapd():
                         full_url = href
                     
                     # 게시글 상세 페이지 접속
-                    article_response = requests.get(full_url, headers=headers)
+                    article_response = requests.get(full_url, headers=headers, timeout=30)
                     article_response.raise_for_status()
                     article_soup = BeautifulSoup(article_response.content, 'html.parser')
                     
