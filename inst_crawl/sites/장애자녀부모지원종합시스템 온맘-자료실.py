@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # pip install requests beautifulsoup4 certifi
 import os, re, csv, time, html, random
-import requests, certifi
+import requests
 from urllib.parse import urljoin, urlparse, unquote
 from bs4 import BeautifulSoup
 
